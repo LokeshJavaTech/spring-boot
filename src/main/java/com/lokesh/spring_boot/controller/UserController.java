@@ -20,11 +20,6 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<UserResponseDto> createUser(@RequestBody User user) {
-        //Manually setting id to null
-        user.setId(null);
-        if (user.getSkill() != null)
-            user.getSkill().setId(null);
-
         user = userService.addUser(user);
         return ResponseEntity.ok(UserResponseDto.builder()
                 .user(user)

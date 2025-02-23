@@ -87,4 +87,21 @@ Payload:
 }
 ```
 
-
+# @OneToMany / @ManyToOne mapping
+POST endpoint: `localhost:8080/api/user`   
+Payload:
+```
+{
+    "name" : "Test Mittal",
+    "mobileNumber" : "12312312312",
+    "city" : "Noida",
+    "skillList" : [
+        {
+            "name" : "Java"
+        },
+        {
+            "name" : "AWS"
+        }
+    ]
+}
+```
