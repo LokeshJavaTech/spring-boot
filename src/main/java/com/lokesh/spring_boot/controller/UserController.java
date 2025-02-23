@@ -1,6 +1,5 @@
 package com.lokesh.spring_boot.controller;
 
-import com.lokesh.spring_boot.dto.UserDto;
 import com.lokesh.spring_boot.dto.UserResponseDto;
 import com.lokesh.spring_boot.model.User;
 import com.lokesh.spring_boot.service.UserService;
@@ -20,18 +19,15 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public ResponseEntity<UserResponseDto> createUser(@RequestBody UserDto userDto) {
-        User user = userService.addUser(userDto);
-        if (user != null)
-            return ResponseEntity.ok(UserResponseDto.builder()
-                    .user(user)
-                    .responseMessage("User Saved Successfully.")
-                    .build());
-        else
-            return ResponseEntity.ok(UserResponseDto.builder()
-                    .userId(user.getId())
-                    .responseMessage("User already exist with the same user id.")
-                    .build());
+    public ResponseEntity<UserResponseDto> createUser(@RequestBody User user) {
+        //Manually setting id to null
+        user.setId(null);
+
+        user = userService.addUser(user);
+        return ResponseEntity.ok(UserResponseDto.builder()
+                .user(user)
+                .responseMessage("User Saved Successfully.")
+                .build());
     }
 
     @GetMapping("{id}")

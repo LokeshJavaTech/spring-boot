@@ -1,8 +1,6 @@
 package com.lokesh.spring_boot.service;
 
-import com.lokesh.spring_boot.UserMapper;
 import com.lokesh.spring_boot.repository.UserRepository;
-import com.lokesh.spring_boot.dto.UserDto;
 import com.lokesh.spring_boot.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,8 +13,7 @@ public class UserService {
     @Autowired
     UserRepository userRepository;
 
-    public User addUser(UserDto userDto) {
-        User user = UserMapper.userDtoToUser(userDto);
+    public User addUser(User user) {
         return userRepository.save(user);
     }
 
