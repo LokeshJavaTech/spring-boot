@@ -1,7 +1,7 @@
 package com.lokesh.spring_boot.service;
 
 import com.lokesh.spring_boot.UserMapper;
-import com.lokesh.spring_boot.dao.UserDao;
+import com.lokesh.spring_boot.repository.UserRepository;
 import com.lokesh.spring_boot.dto.UserDto;
 import com.lokesh.spring_boot.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,22 +13,26 @@ import java.util.List;
 public class UserService {
 
     @Autowired
-    UserDao userDao;
+    UserRepository userRepository;
 
     public User addUser(UserDto userDto) {
         User user = UserMapper.userDtoToUser(userDto);
-        return userDao.addUser(user);
+        return userRepository.save(user);
     }
 
     public User findUserById(Long id) {
-        return userDao.findUserById(id);
+        return userRepository.findById(id).orElse(null);
     }
 
     public List<User> findAll() {
-        return userDao.findAll();
+        return userRepository.findAll();
     }
 
     public boolean deleteUserById(Long id) {
-        return userDao.deleteUserById(id);
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null)
+            return false;
+        userRepository.delete(user);
+        return true;
     }
 }
