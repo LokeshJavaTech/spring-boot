@@ -1,6 +1,5 @@
 package com.lokesh.spring_boot.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,4 +13,7 @@ public class User {
     private String name;
     private String mobileNumber;
     private String city;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name="skill_id")        // If @JoinColumn is not provided, then default column name = skill_id
+    private Skill skill;
 }
