@@ -2,7 +2,9 @@ package com.lokesh.spring_boot.service;
 
 import com.lokesh.spring_boot.repository.UserRepository;
 import com.lokesh.spring_boot.model.User;
+import io.micrometer.common.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,7 +15,13 @@ public class UserService {
     @Autowired
     UserRepository userRepository;
 
+    @Value("${user.default.city}")
+    private String defaultCity;
+
     public User addUser(User user) {
+        if (StringUtils.isBlank(user.getCity())) {
+            user.setCity(defaultCity);
+        }
         return userRepository.save(user);
     }
 
