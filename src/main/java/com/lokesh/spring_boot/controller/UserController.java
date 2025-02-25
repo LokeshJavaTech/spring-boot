@@ -56,6 +56,21 @@ public class UserController {
                     .build());
     }
 
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<UserResponseDto> updateUser(@PathVariable("id") Long id, @RequestBody User user) {
+        User updatedUser = userService.updateUser(id, user);
+        if (updatedUser != null)
+            return ResponseEntity.ok(UserResponseDto.builder()
+                    .user(updatedUser)
+                    .responseMessage("User Updated Successfully.")
+                    .build());
+        else
+            return ResponseEntity.ok(UserResponseDto.builder()
+                    .userId(id)
+                    .responseMessage("User not found with given id.")
+                    .build());
+    }
+
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<UserResponseDto> deleteUser(@PathVariable("id") Long id) {
         boolean isUserDeleted = userService.deleteUserById(id);

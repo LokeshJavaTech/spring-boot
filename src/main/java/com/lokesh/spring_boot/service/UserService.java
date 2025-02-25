@@ -25,11 +25,22 @@ public class UserService {
         return userRepository.findAll();
     }
 
+    public User updateUser(Long id, User user) {
+        return userRepository.findById(id)
+                .map(dbUser -> {
+                    user.setId(dbUser.getId());
+                    userRepository.save(user);
+                    return user;
+                })
+                .orElse(null);
+    }
+
     public boolean deleteUserById(Long id) {
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null)
-            return false;
-        userRepository.delete(user);
-        return true;
+        return userRepository.findById(id)
+                .map(dbUser -> {
+                    userRepository.delete(dbUser);
+                    return true;
+                })
+                .orElse(false);
     }
 }

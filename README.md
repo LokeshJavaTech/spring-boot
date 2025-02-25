@@ -1,7 +1,7 @@
 # API Endpoints
 
 POST endpoint: `localhost:8080/api/user`  
-Payload:
+Request Payload:
 ```
 {  
 "name" : "Lokesh Mittal",  
@@ -23,23 +23,9 @@ Output:
     "responseMessage": "User Saved Successfully."
 }
 ```
+
 GET endpoint: `localhost:8080/api/user/1`   
-Payload:
-```
-{
-    "userId": null,
-    "user": {
-        "id": 1,
-        "name": "Test Mittal",
-        "mobileNumber": "12312312312",
-        "city": "Noida"
-    },
-    "userList": null,
-    "responseMessage": "User Found Successfully."
-}
-```
-GET endpoint: `localhost:8080/api/user`   
-Payload:
+Output:
 ```
 {
     "userId": null,
@@ -54,8 +40,50 @@ Payload:
 }
 ```
 
+GET endpoint: `localhost:8080/api/user`   
+Output:
+```
+{
+    "userId": null,
+    "user": null,
+    "userList": [
+        {
+            "id": 1,
+            "name": "Test Mittal",
+            "mobileNumber": "12312312312",
+            "city": "Noida"
+        }
+    ],
+    "responseMessage": "Users Found Successfully."
+}
+```
+
+PUT endpoint: `localhost:8080/api/user/1`  
+Request Payload:
+```
+{  
+"name" : "Test Mittal",  
+"mobileNumber" : "789789789",  
+"city" : "New Delhi"  
+}
+```
+Output:
+```
+{
+    "userId": null,
+    "user": {
+        "id": 1,
+        "name": "Test Mittal",
+        "mobileNumber": "789789789",
+        "city": "New Delhi"
+    },
+    "userList": null,
+    "responseMessage": "User Updated Successfully."
+}
+```
+
 DELETE endpoint: `localhost:8080/api/user/1`   
-Payload:
+Output:
 ```
 {
     "userId": 1,
@@ -75,7 +103,7 @@ password `sa`
 # @OneToOne mapping
 
 POST endpoint: `localhost:8080/api/user`   
-Payload:
+Request Payload:
 ```
 {
     "name" : "Test Mittal",
@@ -89,7 +117,7 @@ Payload:
 
 # @OneToMany / @ManyToOne mapping
 POST endpoint: `localhost:8080/api/user`   
-Payload:
+Request Payload:
 ```
 {
     "name" : "Test Mittal",
