@@ -4,6 +4,7 @@ import com.lokesh.spring_boot.model.User;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -11,7 +12,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import java.util.List;
 
 @DataJpaTest
-public class TestUserRepository {
+public class UserRepositoryTest {
 
     @Autowired
     UserRepository userRepository;
@@ -31,6 +32,7 @@ public class TestUserRepository {
     }
 
     @Test
+    @DisplayName("Test find by city method, with user found in database.")
     void testFindByCity_Found() {
         List<User> userList = userRepository.findByCity("Noida");
         Assertions.assertThat(userList.size()).isEqualTo(1);
@@ -40,6 +42,7 @@ public class TestUserRepository {
     }
 
     @Test
+    @DisplayName("Test find by city method, with user not found in database.")
     void testFindByCity_NotFound() {
         List<User> userList = userRepository.findByCity("Gurgaon");
         Assertions.assertThat(userList.size()).isEqualTo(0);
