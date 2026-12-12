@@ -1,0 +1,27 @@
+{
+  "info": {
+    "_postman_id": "5e93fa7a-72ab-4f31-b39c-1ff29dea8cf3",
+    "name": "spring-boot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39523456",
+    "_collection_link": "https://go.postman.co/collection/39523456-5e93fa7a-72ab-4f31-b39c-1ff29dea8cf3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

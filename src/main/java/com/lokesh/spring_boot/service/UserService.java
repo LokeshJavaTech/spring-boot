@@ -1,19 +1,19 @@
 package com.lokesh.spring_boot.service;
 
-import com.lokesh.spring_boot.repository.UserRepository;
 import com.lokesh.spring_boot.model.User;
+import com.lokesh.spring_boot.repository.UserRepository;
 import io.micrometer.common.util.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
-    @Autowired
-    UserRepository userRepository;
+    private final UserRepository userRepository;
 
     @Value("${user.default.city}")
     private String defaultCity;
