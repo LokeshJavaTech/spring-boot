@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
@@ -91,10 +91,12 @@ class UserServiceTest {
                 User.builder().name("Lokesh").mobileNumber("123").city("Noida").build(),
                 User.builder().name("Sumit").mobileNumber("456").city("Gurgaon").build()
         );
-        Mockito.when(userRepository.findAll()).thenReturn(userList);
+        Page<User> userPage = new PageImpl<>(userList, PageRequest.of(0, 5), userList.size());
+        Mockito.when(userRepository.findAll(Mockito.any(PageRequest.class))).thenReturn(userPage);
 
-        List<User> actualUserList = userService.findAll();
+        Page<User> actualUserPage = userService.findAll(0, 5, "name", "asc");
 
+        List<User> actualUserList = actualUserPage.getContent();
         Assertions.assertThat(actualUserList.size()).isEqualTo(2);
         Assertions.assertThat(actualUserList.get(0).getName()).isEqualTo("Lokesh");
         Assertions.assertThat(actualUserList.get(0).getMobileNumber()).isEqualTo("123");

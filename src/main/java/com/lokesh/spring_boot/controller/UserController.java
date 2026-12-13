@@ -4,12 +4,10 @@ import com.lokesh.spring_boot.dto.UserResponseDto;
 import com.lokesh.spring_boot.model.User;
 import com.lokesh.spring_boot.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/user")
@@ -43,17 +41,17 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<UserResponseDto> getAllUsers() {
-        List<User> userList = userService.findAll();
-        if (CollectionUtils.isEmpty(userList))
-            return ResponseEntity.ok(UserResponseDto.builder()
-                    .responseMessage("No users found.")
-                    .build());
-        else
-            return ResponseEntity.ok(UserResponseDto.builder()
-                    .userList(userList)
-                    .responseMessage("Users Found Successfully.")
-                    .build());
+    public ResponseEntity<UserResponseDto> getAllUsers(
+            @RequestParam(name = "pageNo", defaultValue = "0") int pageNo,
+            @RequestParam(name = "pageSize", defaultValue = "5") int pageSize,
+            @RequestParam(name = "sortField", defaultValue = "name") String sortField,
+            @RequestParam(name = "sortType", defaultValue = "asc") String sortType
+    ) {
+        Page<User> userPage = userService.findAll(pageNo, pageSize, sortField, sortType);
+        return ResponseEntity.ok(UserResponseDto.builder()
+                .userPage(userPage)
+                .responseMessage("Users Found Successfully.")
+                .build());
     }
 
     @PutMapping(value = "/{id}")

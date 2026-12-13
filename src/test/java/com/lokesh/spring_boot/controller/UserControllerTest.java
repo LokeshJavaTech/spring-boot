@@ -8,7 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -65,7 +67,12 @@ class UserControllerTest {
     @DisplayName("Testing Get all users")
     void testGetAllUsers() throws Exception {
         List<User> userList = List.of(User.builder().id(100L).name("Lokesh").mobileNumber("123").city("Noida").build());
-        Mockito.when(userService.findAll()).thenReturn(userList);
+        Page<User> userPage = new PageImpl<>(
+                userList,
+                PageRequest.of(0, 5),
+                10
+        );
+        Mockito.when(userService.findAll(0, 5, "name", "asc")).thenReturn(userPage);
 
         ResultActions resultActions = mockMvc.perform(get("/api/user"));
 

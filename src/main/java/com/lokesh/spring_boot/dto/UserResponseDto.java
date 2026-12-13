@@ -2,8 +2,7 @@ package com.lokesh.spring_boot.dto;
 
 import com.lokesh.spring_boot.model.User;
 import lombok.*;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
 
 @Builder
 @Data
@@ -12,6 +11,6 @@ import java.util.List;
 public class UserResponseDto {
     Long userId;
     User user;
-    List<User> userList;
+    Page<User> userPage;
     String responseMessage;
 }
