@@ -27,7 +27,15 @@ public class WordRepository {
         return word;
     }
 
-    public List<Word> findWord(String word) {
+    public Word findWordById(long id) {
+        System.out.println("-- DB called to FIND word by Id : " + id);
+        return wordList.stream()
+                .filter(w -> w.getId().equals(id))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public List<Word> findWordByText(String word) {
         System.out.println("-- DB called to FIND word : " + word);
         return wordList.stream()
                 .filter(w -> w.getWord().equalsIgnoreCase(word))
@@ -39,16 +47,16 @@ public class WordRepository {
         return wordList;
     }
 
-    public void updateWord(long id, Word word) {
+    public Word updateWord(long id, Word word) {
         System.out.println("-- DB called to UPDATE word id : " + id + ", with : " + word);
-        List<Word> updatedWordList = wordList.stream()
-                .filter(Predicate.not(w -> w.getId().equals(id)))
-                .collect(Collectors.toList());
-        if (wordList.size() != updatedWordList.size()) {
-            wordList = updatedWordList;
+        Word foundWord = findWordById(id);
+        if (foundWord != null) {
+            deleteWord(id);
             word.setId(id);
             wordList.add(word);
+            return word;
         }
+        return null;
     }
 
     public void deleteWord(long id){
