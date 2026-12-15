@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/*
+* Test Redis functionality
+* */
+
 @RestController
 @RequestMapping("/api/word")
 @RequiredArgsConstructor
